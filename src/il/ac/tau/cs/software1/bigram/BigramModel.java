@@ -91,7 +91,7 @@ public class BigramModel {
         String[]words;
         int index = 0;
         int temp;
-        while(index< 14500 && line!= null){
+        while(index< MAX_VOCABULARY_SIZE && line!= null){
             words=line.trim().split("\\s+");
             for(int i=0; i<words.length; i++){
                 word = normalizeWord(words[i]);
@@ -123,8 +123,62 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+        int[][] counts = new int[vocabulary.length][vocabulary.length];
+        int i = 0;
+        int k = 1;
+        int x;
+        int y;
+        File file = new File(fileName);
+        FileReader fReader= new FileReader(file);
+        BufferedReader bReader = new BufferedReader(fReader);
+        String line;
+        String []arr;
+        line = bReader.readLine();
+        
+        String stWord;
+        String secWord;
+        while(line!=null){
+            arr= line.trim().split("\\s+");
+            while(k<arr.length){
+                stWord=normalizeWord(arr[i]);
+                secWord = normalizeWord(arr[k]);
+                if(stWord!=null){
+                    if(secWord!=null){
+                        x=findIndex(vocabulary, stWord);
+                        y=findIndex(vocabulary, secWord);
+                        if(x!=-1){
+                            if(y!=-1){
+                                counts[x][y]+=1;
+                                i++;
+                                k++;
+                            }
+                            else{
+                                k+=2;
+                                i+=2;
+                            }
+                        }
+                        else{
+                            i++;
+                            k++;
+                        }
+                    }
+                    else{
+                        k+=2;
+                        i+=2;
+                    }
+                }
+                else{
+                    i++;
+                    k++;
+                }
+            }
+            line = bReader.readLine();
+            i=0;
+            k=1;
+         }
+        
+        bReader.close();
+        return counts;
     }
 
     /*
