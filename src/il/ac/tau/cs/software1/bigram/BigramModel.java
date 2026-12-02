@@ -188,18 +188,37 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-
-        File file = new File(fileName+".txt");
-        FileWriter fWriter = new FileWriter(file);
-        BufferedWriter bWriter = new BufferedWriter(fWriter);
-        bWriter.write((mVocabulary.length+1)+" "+"words");
-        bWriter.newLine();
-        for(int i=0; i<mVocabulary.length;i++){
-            bWriter.write(i+","+mVocabulary[i]);
+        if(mBigramCounts!=null&&mVocabulary!=null){
+            File fileVoc = new File(fileName+".voc");
+            FileWriter fWriter = new FileWriter(fileVoc);
+            BufferedWriter bWriter = new BufferedWriter(fWriter);
+            bWriter.write((mVocabulary.length+1)+" "+"words");
             bWriter.newLine();
+            for(int i=0; i<mVocabulary.length;i++){
+                bWriter.write(i+","+mVocabulary[i]);
+                bWriter.newLine();
+            }
+            bWriter.close();
+
+            File fileMat = new File(fileName+".counts");
+            FileWriter fMWriter = new FileWriter(fileMat);
+            BufferedWriter bMWriter = new BufferedWriter(fMWriter);
+            for(int i=0; i<mBigramCounts.length; i++){
+                for(int j=0; j<mBigramCounts.length; i++){
+                    if (mBigramCounts[j][i] != 0){
+                        bMWriter.write(j+","+i+":"+mBigramCounts[j][i]);
+                        bMWriter.newLine();
+                    }
+
+                }
+            }
+            bMWriter.close();
+
+
+
         }
-        bWriter.flush();
-        bWriter.close();
+        
+
         
 
     }
