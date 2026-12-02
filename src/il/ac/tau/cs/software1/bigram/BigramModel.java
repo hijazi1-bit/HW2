@@ -1,7 +1,9 @@
 package il.ac.tau.cs.software1.bigram;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -186,7 +188,20 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+
+        File file = new File(fileName+".txt");
+        FileWriter fWriter = new FileWriter(file);
+        BufferedWriter bWriter = new BufferedWriter(fWriter);
+        bWriter.write((mVocabulary.length+1)+" "+"words");
+        bWriter.newLine();
+        for(int i=0; i<mVocabulary.length;i++){
+            bWriter.write(i+","+mVocabulary[i]);
+            bWriter.newLine();
+        }
+        bWriter.flush();
+        bWriter.close();
+        
+
     }
 
     /*
