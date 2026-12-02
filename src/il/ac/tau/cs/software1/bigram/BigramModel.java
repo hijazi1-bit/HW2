@@ -204,7 +204,8 @@ public class BigramModel {
             FileWriter fMWriter = new FileWriter(fileMat);
             BufferedWriter bMWriter = new BufferedWriter(fMWriter);
             for(int i=0; i<mBigramCounts.length; i++){
-                for(int j=0; j<mBigramCounts.length; i++){
+                int j =0;
+                for(j=0; j<mBigramCounts.length; j++){
                     if (mBigramCounts[j][i] != 0){
                         bMWriter.write(j+","+i+":"+mBigramCounts[j][i]);
                         bMWriter.newLine();
