@@ -188,41 +188,41 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        if(mBigramCounts!=null&&mVocabulary!=null){
-            File fileVoc = new File(fileName+".voc");
-            FileWriter fWriter = new FileWriter(fileVoc);
-            BufferedWriter bWriter = new BufferedWriter(fWriter);
-            bWriter.write((mVocabulary.length+1)+" "+"words");
+    
+        File fileVoc = new File(fileName+VOC_FILE_SUFFIX);
+        FileWriter fWriter = new FileWriter(fileVoc);
+        BufferedWriter bWriter = new BufferedWriter(fWriter);
+        bWriter.write(mVocabulary.length+" "+"words");
+        bWriter.newLine();
+        for(int i=0; i<mVocabulary.length;i++){
+            bWriter.write(i+","+mVocabulary[i]);
             bWriter.newLine();
-            for(int i=0; i<mVocabulary.length;i++){
-                bWriter.write(i+","+mVocabulary[i]);
-                bWriter.newLine();
-            }
-            bWriter.close();
-
-            File fileMat = new File(fileName+".counts");
-            FileWriter fMWriter = new FileWriter(fileMat);
-            BufferedWriter bMWriter = new BufferedWriter(fMWriter);
-            for(int i=0; i<mBigramCounts.length; i++){
-                int j =0;
-                for(j=0; j<mBigramCounts.length; j++){
-                    if (mBigramCounts[j][i] != 0){
-                        bMWriter.write(j+","+i+":"+mBigramCounts[j][i]);
-                        bMWriter.newLine();
-                    }
-
-                }
-            }
-            bMWriter.close();
-
-
-
         }
-        
+        bWriter.close();
 
-        
+        File fileMat = new File(fileName+COUNTS_FILE_SUFFIX);
+        FileWriter fMWriter = new FileWriter(fileMat);
+        BufferedWriter bMWriter = new BufferedWriter(fMWriter);
+        for(int i=0; i<mBigramCounts.length; i++){
+            int j =0;
+            for(j=0; j<mBigramCounts.length; j++){
+                if (mBigramCounts[i][j] != 0){
+                    bMWriter.write(i+","+j+":"+mBigramCounts[i][j]);
+                    bMWriter.newLine();
+                }
+
+            }
+        }
+        bMWriter.close();
+
+
 
     }
+        
+
+        
+
+    
 
     /*
      * @pre: fileName is a legal file path
