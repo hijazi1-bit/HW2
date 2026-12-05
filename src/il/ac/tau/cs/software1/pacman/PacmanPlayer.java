@@ -10,7 +10,7 @@ public class PacmanPlayer extends PacmanGameObject {
 		
 	protected int score = 0;
 	
-	InventoryComponent x = new InventoryComponent();
+	private InventoryComponent x = new InventoryComponent();
 	
 	public PacmanPlayer(PacmanGridComponent initialPosition) {
 		super(initialPosition);
