@@ -13,8 +13,8 @@ public class InventoryComponent implements IComponent {
 
 	private static final float INITIAL_MAX_WEIGHT = 10.0f;
 
-	Inventory inventory = new NaiveInventory();
-	float maxWeight = INITIAL_MAX_WEIGHT;
+	private final Inventory inventory = new NaiveInventory();
+	private float maxWeight = INITIAL_MAX_WEIGHT;
 
 	public Inventory getInventory() {
 		
