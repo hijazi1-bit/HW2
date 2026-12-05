@@ -199,7 +199,7 @@ public class BigramModel {
             bWriter.newLine();
         }
         bWriter.close();
-
+        boolean wrotePair = false;
         File fileMat = new File(fileName+COUNTS_FILE_SUFFIX);
         FileWriter fMWriter = new FileWriter(fileMat);
         BufferedWriter bMWriter = new BufferedWriter(fMWriter);
@@ -209,9 +209,13 @@ public class BigramModel {
                 if (mBigramCounts[i][j] != 0){
                     bMWriter.write(i+","+j+":"+mBigramCounts[i][j]);
                     bMWriter.newLine();
+                    wrotePair = true;
                 }
 
             }
+        }
+        if(!wrotePair){
+            bMWriter.newLine();
         }
         bMWriter.close();
 
@@ -247,7 +251,7 @@ public class BigramModel {
         BufferedReader bfrm = new BufferedReader(fReaderMatrix);
         line=bfrm.readLine();
         String []x;
-        while(line!=null){
+        while(line!=null&& !line.isEmpty()){
             splited = line.split(":");
             x=splited[0].split(",");
             mBigramCounts[Integer.parseInt(x[0])][Integer.parseInt(x[1])]=Integer.parseInt(splited[1]);
